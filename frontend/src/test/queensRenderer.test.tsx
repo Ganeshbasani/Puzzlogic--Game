@@ -4,14 +4,15 @@ import QueensRenderer from "@/features/puzzles/components/QueensRenderer";
 import type { QueensPuzzle } from "@/features/puzzles/model/puzzleEngine";
 import React from "react";
 
-vi.mock("framer-motion", () => {
+vi.mock("framer-motion", async () => {
+  const React = await import("react");
   const createMock = (tag: keyof JSX.IntrinsicElements) =>
     React.forwardRef<HTMLElement, React.HTMLAttributes<HTMLElement>>(({ children, ...props }, ref) =>
       React.createElement(tag, { ...props, ref }, children)
     );
 
   return {
-    AnimatePresence: ({ children }: { children: React.ReactNode }) => <>{children}</>,
+    AnimatePresence: ({ children }: { children: React.ReactNode }) => React.createElement(React.Fragment, null, children),
     motion: {
       div: createMock("div"),
       button: createMock("button"),
